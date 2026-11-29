@@ -351,6 +351,17 @@ const AsciiGameOfLife = () => {
       lastNoiseUpdate: 0
     };
 
+    // Respect the OS "reduce motion" setting: draw one static frame instead of animating
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (currentGrid[y][x]) ageGrid[y][x] = 10;
+        }
+      }
+      render(currentGrid, ageGrid, noiseGrid);
+      return;
+    }
+
     // Start animation
     animationRef.current = requestAnimationFrame(animate);
 
@@ -363,9 +374,10 @@ const AsciiGameOfLife = () => {
   }, []);
 
   return (
-    <div className="w-full overflow-hidden">
+    <div className="w-full overflow-hidden dark:invert dark:hue-rotate-180">
       <div
         ref={canvasRef}
+        aria-hidden="true"
         className="font-mono leading-tight select-none whitespace-pre text-center w-full"
         style={{
           fontFamily: "'Courier New', monospace",

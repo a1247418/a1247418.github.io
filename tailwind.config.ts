@@ -1,7 +1,8 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 export default {
-	darkMode: ["class"],
+	darkMode: "media",
 	content: [
 		"./pages/**/*.{ts,tsx}",
 		"./components/**/*.{ts,tsx}",
@@ -62,21 +63,22 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
+				// Values live in src/index.css so they can switch for dark mode
 				warmBrown: {
-					DEFAULT: '#8B5A3C',
-					50: '#F7F3F0',
-					100: '#F0E6DD',
-					200: '#E1CCBA',
-					300: '#D2B297',
-					400: '#C39874',
-					500: '#B47E51',
-					600: '#8B5A3C',
-					700: '#7A4E33',
-					800: '#6A422A',
-					900: '#5A3621'
+					DEFAULT: 'rgb(var(--warm-brown-600) / <alpha-value>)',
+					50: 'rgb(var(--warm-brown-50) / <alpha-value>)',
+					100: 'rgb(var(--warm-brown-100) / <alpha-value>)',
+					200: 'rgb(var(--warm-brown-200) / <alpha-value>)',
+					300: 'rgb(var(--warm-brown-300) / <alpha-value>)',
+					400: 'rgb(var(--warm-brown-400) / <alpha-value>)',
+					500: 'rgb(var(--warm-brown-500) / <alpha-value>)',
+					600: 'rgb(var(--warm-brown-600) / <alpha-value>)',
+					700: 'rgb(var(--warm-brown-700) / <alpha-value>)',
+					800: 'rgb(var(--warm-brown-800) / <alpha-value>)',
+					900: 'rgb(var(--warm-brown-900) / <alpha-value>)'
 				},
-				warmPaper: '#FEFCFA',
-				warmCream: '#F8F5F1'
+				warmPaper: 'rgb(var(--warm-paper) / <alpha-value>)',
+				warmSurface: 'rgb(var(--warm-surface) / <alpha-value>)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -110,5 +112,5 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [animate],
 } satisfies Config;

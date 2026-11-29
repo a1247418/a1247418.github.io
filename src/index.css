@@ -5,6 +5,44 @@
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
 
 @layer base {
+  /* Warm palette as RGB channels (used by tailwind.config.ts). Dark mode follows the OS setting. */
+  :root {
+    color-scheme: light;
+    --warm-brown-50: 247 243 240;
+    --warm-brown-100: 240 230 221;
+    --warm-brown-200: 225 204 186;
+    --warm-brown-300: 210 178 151;
+    --warm-brown-400: 195 152 116;
+    --warm-brown-500: 180 126 81;
+    --warm-brown-600: 139 90 60;
+    --warm-brown-700: 122 78 51;
+    --warm-brown-800: 106 66 42;
+    --warm-brown-900: 90 54 33;
+    --warm-paper: 254 252 250;
+    --warm-surface: 255 255 255;
+  }
+
+  /* The scale is inverted so that "darker" shades still mean "more contrast" */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --warm-brown-50: 50 38 30;
+      --warm-brown-100: 70 52 40;
+      --warm-brown-200: 95 70 52;
+      --warm-brown-300: 130 95 70;
+      --warm-brown-400: 170 125 90;
+      --warm-brown-500: 196 150 110;
+      --warm-brown-600: 214 176 140;
+      --warm-brown-700: 222 190 160;
+      --warm-brown-800: 232 214 196;
+      --warm-brown-900: 245 234 222;
+      --warm-paper: 26 21 17;
+      --warm-surface: 36 29 24;
+    }
+  }
+}
+
+@layer base {
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
@@ -98,6 +136,14 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-warmPaper text-warmBrown-800;
+  }
+
+  a {
+    @apply underline underline-offset-2 decoration-warmBrown/40 transition-colors;
+  }
+
+  a:hover {
+    @apply decoration-warmBrown;
   }
 }
