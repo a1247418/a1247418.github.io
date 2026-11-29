@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const AboutSection = () => {
   return (
-    <Card className="bg-warmSurface/80 border-warmBrown/20 shadow-sm">
+    <Card className="bg-warmSurface/80 border-warmBrown/20">
       <CardHeader>
         <CardTitle className="text-2xl text-warmBrown font-mono">About</CardTitle>
       </CardHeader>

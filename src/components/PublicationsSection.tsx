@@ -69,8 +69,9 @@ const Authors = ({ authors }: { authors: string[] }) => {
   );
 };
 
+// Rendered as [pdf] [code] [bibtex]
 const actionClass =
-  'px-2 py-0.5 text-xs border border-warmBrown/30 rounded no-underline text-warmBrown hover:border-warmBrown hover:bg-warmBrown/5 transition-colors';
+  "text-xs no-underline text-warmBrown hover:text-warmBrown-900 before:content-['['] after:content-[']'] before:text-warmBrown/60 after:text-warmBrown/60 [&>span]:hover:underline [&>span]:underline-offset-2";
 
 const VenueTag = ({ pub }: { pub: Publication }) => {
   if (!pub.short) return null;
@@ -83,7 +84,7 @@ const VenueTag = ({ pub }: { pub: Publication }) => {
   return (
     <span
       title={pub.type}
-      className={`inline-block mr-2 px-1.5 py-px text-[11px] leading-4 font-semibold border rounded align-[1px] whitespace-nowrap ${style}`}
+      className={`inline-block mr-2 px-1.5 py-px text-[11px] leading-4 font-semibold border rounded-sm align-[1px] whitespace-nowrap ${style}`}
     >
       {label}
     </span>
@@ -120,15 +121,15 @@ const PublicationItem = ({ pub, showYear }: { pub: Publication; showYear: boolea
         {pub.venue}
         {showYear && ` • ${pub.year}`}
       </p>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         {pub.pdf && (
-          <a href={pub.pdf} target="_blank" rel="noopener noreferrer" className={actionClass}>PDF</a>
+          <a href={pub.pdf} target="_blank" rel="noopener noreferrer" className={actionClass}><span>pdf</span></a>
         )}
         {pub.code && (
-          <a href={pub.code} target="_blank" rel="noopener noreferrer" className={actionClass}>Code</a>
+          <a href={pub.code} target="_blank" rel="noopener noreferrer" className={actionClass}><span>code</span></a>
         )}
         <button type="button" onClick={copyBibTeX} className={actionClass}>
-          {copied ? 'Copied!' : 'BibTeX'}
+          <span>{copied ? 'copied!' : 'bibtex'}</span>
         </button>
       </div>
     </div>
@@ -173,23 +174,23 @@ const PublicationsSection = ({ topic, onTopicChange }: PublicationsSectionProps)
   };
 
   const tabClass = (active: boolean) =>
-    `px-3 py-1 rounded-md transition-colors ${
-      active ? 'bg-warmBrown text-warmPaper' : 'text-warmBrown hover:bg-warmBrown/10'
+    `px-1 py-0.5 border-b-2 transition-colors ${
+      active ? 'border-warmBrown text-warmBrown-900 font-semibold' : 'border-transparent text-warmBrown hover:border-warmBrown/40'
     }`;
 
   const chipClass = (active: boolean) =>
-    `px-2.5 py-0.5 text-xs rounded-full border transition-colors ${
+    `px-2 py-0.5 text-xs border rounded-sm transition-colors ${
       active
         ? 'bg-warmBrown text-warmPaper border-warmBrown'
         : 'text-warmBrown border-warmBrown/30 hover:border-warmBrown'
     }`;
 
   return (
-    <Card id="publications" className="bg-warmSurface/80 border-warmBrown/20 shadow-sm scroll-mt-4">
+    <Card id="publications" className="bg-warmSurface/80 border-warmBrown/20 scroll-mt-4">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 space-y-0">
         <CardTitle className="text-2xl text-warmBrown font-mono">Publications</CardTitle>
         {hasMore && (
-          <div className="flex gap-1 text-sm" role="group" aria-label="Publication view">
+          <div className="flex gap-4 text-sm" role="group" aria-label="Publication view">
             <button type="button" className={tabClass(!showAll)} aria-pressed={!showAll} onClick={showSelected}>
               Selected
             </button>
@@ -229,9 +230,9 @@ const PublicationsSection = ({ topic, onTopicChange }: PublicationsSectionProps)
               type="button"
               onClick={() => (showAll ? showSelected() : setShowAll(true))}
               aria-expanded={showAll}
-              className="w-full py-2 text-sm text-warmBrown hover:text-warmBrown-900 border border-warmBrown/20 hover:border-warmBrown/40 rounded-md transition-colors"
+              className="w-full py-2 text-sm text-left text-warmBrown hover:text-warmBrown-900 border-t-2 border-warmBrown/20 hover:border-warmBrown/60 transition-colors"
             >
-              {showAll ? 'Show selected only' : `Show all ${publications.length} publications`}
+              {showAll ? '↑ show selected only' : `↓ show all ${publications.length} publications`}
             </button>
           )}
         </div>

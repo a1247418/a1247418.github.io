@@ -28,13 +28,13 @@ const Index = () => {
         {/* Main Content */}
         <main className="space-y-8">
           <AboutSection />
-          <ResearchSection activeTopic={topic} onSelectTopic={setTopic} />
 
           {/* Second ASCII Animation */}
           <section className="mb-4">
             <AsciiGameOfLife />
           </section>
 
+          <ResearchSection activeTopic={topic} onSelectTopic={setTopic} />
           <PublicationsSection topic={topic} onTopicChange={setTopic} />
           <ServiceSection />
         </main>

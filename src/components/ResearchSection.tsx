@@ -13,12 +13,12 @@ const ResearchSection = ({ activeTopic, onSelectTopic }: ResearchSectionProps) =
   };
 
   return (
-    <Card className="bg-warmSurface/80 border-warmBrown/20 shadow-sm">
+    <Card className="bg-warmSurface/80 border-warmBrown/20">
       <CardHeader>
         <CardTitle className="text-2xl text-warmBrown font-mono">Research</CardTitle>
       </CardHeader>
       <CardContent>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="-mx-3 space-y-1">
           {researchAreas.map((area) => {
             const count = publications.filter((p) => p.topics.includes(area.id)).length;
             const active = activeTopic === area.id;
@@ -28,17 +28,17 @@ const ResearchSection = ({ activeTopic, onSelectTopic }: ResearchSectionProps) =
                   type="button"
                   onClick={() => select(area.id)}
                   aria-pressed={active}
-                  className={`h-full w-full flex flex-col items-start text-left p-4 rounded-md border transition-colors ${
-                    active
-                      ? 'border-warmBrown bg-warmBrown/10'
-                      : 'border-warmBrown/20 hover:border-warmBrown/50 hover:bg-warmBrown/5'
+                  className={`w-full text-left px-3 py-3 rounded-sm transition-colors ${
+                    active ? 'bg-warmBrown/15' : 'hover:bg-warmBrown/10'
                   }`}
                 >
-                  <span className="block font-semibold text-warmBrown mb-1">{area.title}</span>
-                  <span className="block text-sm text-warmBrown-800 leading-relaxed mb-2">{area.description}</span>
-                  <span className="block mt-auto text-xs text-warmBrown/90">
-                    {count} {count === 1 ? 'paper' : 'papers'} →
+                  <span className="flex items-baseline justify-between gap-4 mb-1">
+                    <span className="font-semibold text-warmBrown">{area.title}</span>
+                    <span className="text-xs text-warmBrown/90 whitespace-nowrap">
+                      {count} {count === 1 ? 'paper' : 'papers'} →
+                    </span>
                   </span>
+                  <span className="block text-sm text-warmBrown-800 leading-relaxed">{area.description}</span>
                 </button>
               </li>
             );
